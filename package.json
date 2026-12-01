@@ -1,0 +1,43 @@
+{
+  "name": "opencode-spiritt-auth",
+  "version": "0.1.0",
+  "description": "Spiritt (spiritt.app) provider plugin for OpenCode and Magpie: workspace cookie sign-in, dynamic models, billing/daily-free quota, session refresh, image upload, and tool-calling bridge",
+  "type": "module",
+  "main": "./opencode.mjs",
+  "exports": {
+    ".": "./opencode2.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "spiritt.mjs",
+    "prompt.mjs",
+    "openai.mjs",
+    "opencode.mjs",
+    "opencode2.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "magpie",
+    "magpie-plugin",
+    "spiritt"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avilliai/magpie-spiritt.git"
+  },
+  "scripts": {
+    "test": "node --test index.test.mjs"
+  },
+  "magpie": {
+    "name": "Spiritt",
+    "maxConcurrency": 1,
+    "summary": {
+      "zh": "Spiritt（*.spiritt.app）接入 Magpie：粘贴工作区地址与 __Host-spiritt-function Cookie 登录，实时拉取模型列表、查询总额度/每日免费额度、自动刷新会话，并支持图片上传与工具调用桥接。",
+      "en": "Spiritt (*.spiritt.app) provider for Magpie: sign in with workspace URL and __Host-spiritt-function cookie, live model catalog, balance & daily-free quota display, automatic session refresh, image upload, and tool-calling bridge."
+    }
+  }
+}
