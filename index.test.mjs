@@ -115,9 +115,11 @@ test("createPlugin handles authorize, models, usage, and chat completion with mo
   await plugin.config(cfg)
   assert.equal(cfg.provider.spiritt.api, VIRTUAL_BASE)
 
-  const authRes = await plugin.auth.methods[0].authorize({
+  const method = plugin.auth.methods[0]
+  assert.ok(method.prompts.some((p) => p.type === "password" && p.key === "cookie"))
+  const authRes = await method.authorize({
     workspaceOrigin: "https://947808c5cf.spiritt.app",
-    key: "__Host-spiritt-function=secret_tok",
+    cookie: "__Host-spiritt-function=secret_tok",
   })
   assert.equal(authRes.type, "success")
   assert.equal(authRes.accountId, "user@example.com")

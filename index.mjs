@@ -165,19 +165,40 @@ export function createPlugin({ client, fetchImpl = globalThis.fetch } = {}) {
         {
           type: "api",
           label: "Spiritt Workspace Cookie (__Host-spiritt-function)",
-          placeholder: "__Host-spiritt-function=...",
           prompts: [
             {
               type: "text",
               key: "workspaceOrigin",
               message: "Workspace URL (e.g. https://947808c5cf.spiritt.app)",
               placeholder: "https://xxxxxxxxxx.spiritt.app",
+              validate: (v) => {
+                try {
+                  workspaceOrigin(v)
+                  return undefined
+                } catch (err) {
+                  return err?.message ?? "Invalid workspace URL"
+                }
+              },
+            },
+            {
+              type: "password",
+              key: "cookie",
+              message: "Cookie (__Host-spiritt-function=... or raw token)",
+              placeholder: "__Host-spiritt-function=...",
+              validate: (v) => {
+                try {
+                  extractCookie(v)
+                  return undefined
+                } catch (err) {
+                  return err?.message ?? "Invalid cookie"
+                }
+              },
             },
           ],
           async authorize(inputs = {}) {
             try {
               const origin = workspaceOrigin(inputs.workspaceOrigin)
-              const cookie = extractCookie(inputs.key ?? inputs.cookie)
+              const cookie = extractCookie(inputs.cookie ?? inputs.key)
               const session = new SpirittSession({ origin, cookie, fetchImpl })
               const identity = await session.me()
               return {
